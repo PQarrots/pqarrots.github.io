@@ -1,0 +1,83 @@
+/* Cyberpunk Vaporwave on white */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+:root {
+  --magenta: #ff2fd1;
+  --cyan: #00eaff;
+  --purple: #7a00ff;
+  --black: #0a0a0a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+  font-family: 'Orbitron', sans-serif;
+  color: var(--black);
+}
+
+.panel {
+  position: relative;
+  padding: 3rem 3.5rem;
+  text-align: center;
+  border: 2px solid var(--black);
+  background: white;
+
+  box-shadow:
+    6px 6px 0 var(--magenta),
+    -6px -6px 0 var(--cyan);
+}
+
+/* Neon frame effect */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(120deg, var(--magenta), var(--cyan), var(--purple));
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0.8;
+}
+
+h1 {
+  margin: 0 0 1.2rem;
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.date,
+.place {
+  margin: 0.4rem 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.date {
+  color: var(--magenta);
+}
+
+.place {
+  color: var(--purple);
+}
+
+/* Subtle glitch hover */
+.panel:hover {
+  box-shadow:
+    8px 8px 0 var(--cyan),
+    -8px -8px 0 var(--magenta);
+  transition: box-shadow 0.2s ease;
+}
